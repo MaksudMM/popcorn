@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font-size:14px}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Popcorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Light only, by the owner's choice. Layout: Elli's mockup, trimmed. Mascot hero with search and tonight's row, two feature blocks, dark My List, FAQ. */
+:root{
+  --paper:#ffffff;
+  --paper-2:#f6f5f3;
+  --ink:#151417;
+  --ink-2:#63616a;
+  --ink-3:#8f8d96;
+  --line:#ebe9e6;
+  --pop:#ff4f1a;
+  --pop-soft:#fff1eb;
+  --pop-ink:#ffffff;
+  --pattern:#efedea;
+  --f-head:"Manrope","Helvetica Neue",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+a{text-decoration:none;color:inherit}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pop);outline-offset:2px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:600;font-size:15px;background:var(--pop);color:var(--pop-ink);white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn.quiet{background:transparent;color:var(--ink-2);padding-inline:10px}
+.btn.quiet:hover{color:var(--ink);filter:none}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:32px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--f-head);font-weight:800;letter-spacing:.06em;font-size:16px}
+.logo svg{width:24px;height:24px}
+nav.main{display:flex;gap:24px;font-size:14px;color:var(--ink-2)}
+nav.main a:hover,nav.main a.on{color:var(--pop)}
+.lang{margin-left:auto;display:flex;background:var(--paper-2);border-radius:9px;padding:2px}
+.lang button{border:0;background:transparent;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink-3)}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:40px 64px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M22 30c-6-8 6-16 12-10 4-8 18-4 14 6 8 2 6 14-2 14 2 8-10 12-14 4-6 6-16-2-10-8-8-2-6-10 0-6z'/%3E%3Cpath d='M82 82c-5-7 5-13 10-8 3-7 15-3 11 5 7 2 5 12-2 12 2 7-8 10-12 3-5 5-13-2-8-7-7-2-5-9 1-5z'/%3E%3C/g%3E%3C/svg%3E");opacity:.045;-webkit-mask:radial-gradient(ellipse at 50% 30%,transparent 25%,#000 70%);mask:radial-gradient(ellipse at 50% 30%,transparent 25%,#000 70%)}
+.hero>.wrap{position:relative}
+.mascot{width:clamp(150px,18vw,200px);display:block;margin:0 auto 6px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.12))}
+.hero h1{font-size:clamp(38px,5.6vw,60px);line-height:1.04;font-weight:800}
+.hero .sub{color:var(--ink-2);font-size:clamp(16px,1.8vw,18px);margin:12px auto 0;max-width:46ch}
+.ask{display:flex;gap:8px;max-width:680px;margin:28px auto 0;padding:6px;background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 12px 32px -18px rgba(0,0,0,.25)}
+.ask:focus-within{box-shadow:0 0 0 2px var(--pop),0 12px 32px -18px rgba(0,0,0,.25)}
+.ask label{flex:1;display:flex;align-items:center;gap:10px;padding-left:12px;min-width:0;color:var(--ink-3)}
+.ask input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:16px;padding:10px 0;color:var(--ink)}
+.ask input::placeholder{color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{border:0;background:var(--paper-2);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink-2)}
+.chip:hover{color:var(--ink)}
+.chip.together{background:var(--pop-soft);color:var(--pop);font-weight:600}
+.moment{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--ink-3)}
+.moment b{color:var(--ink-2);font-weight:600}
+.seg{display:inline-flex;background:var(--paper-2);border-radius:9px;padding:2px}
+.seg button{border:0;background:transparent;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:500;color:var(--ink-3)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* tonight row */
+.tonight{margin-top:44px;text-align:left}
+.t-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.t-head h2{font-size:20px;font-weight:700}
+.t-head span{font-size:13px;color:var(--ink-3)}
+.row{display:grid;grid-template-columns:1.9fr repeat(3,minmax(0,1fr));gap:14px}
+.poster{position:relative;width:100%;border:0;padding:0;text-align:left;border-radius:16px;overflow:hidden;color:#fff;background:var(--g);aspect-ratio:2/3;max-width:100%;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 14px 30px -20px rgba(0,0,0,.6);transition:transform .25s}
+.poster:hover{transform:translateY(-3px)}
+.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 30% 0%,rgba(255,255,255,.2),transparent 60%)}
+.poster .pt{position:relative;padding:0 14px;font-family:var(--f-head);font-weight:800;font-size:18px;line-height:1.08;letter-spacing:-.03em}
+.poster .pm{position:relative;padding:4px 14px 14px;font-size:12px;opacity:.75}
+.row .cell.f{display:flex}
+.row .feat{aspect-ratio:auto;height:100%;min-height:260px;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55)),var(--g)}
+.row .feat{flex-direction:row;align-items:stretch}
+.feat .fimg{flex:0 0 44%;background:center/cover no-repeat}
+.feat .ftxt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;position:relative;padding-top:56px}
+.feat .pt{margin-top:auto}
+.poster[data-img]::before{display:none}
+.poster[data-img] .pt,.poster[data-img] .pm{display:none}
+.feat .badge{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:#151417;border-radius:999px;padding:5px 12px 5px 5px;font-size:12px;font-weight:600}
+.feat .badge img{width:22px;height:22px;border-radius:50%;background:#fff1eb;object-fit:cover;object-position:50% 20%}
+.feat .pt{font-size:clamp(22px,2.6vw,30px);padding:0 20px}
+.feat .why{position:relative;padding:8px 20px 0;font-size:14px;line-height:1.45;opacity:.92;max-width:44ch}
+.feat .pm{padding:8px 20px 20px}
+.cap{margin-top:8px;font-size:13px;font-weight:600;color:var(--ink)}
+.cap span{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
+.cell{min-width:0}
+
+/* features */
+section.band{padding-block:96px}
+.block{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.block+.block{margin-top:96px}
+.block.rev .txt{order:2}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--pop-soft);color:var(--pop);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:20px;height:20px}
+.block h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800}
+.block .txt>p{color:var(--ink-2);margin-top:12px;max-width:44ch}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:10px;align-items:center;font-size:15px}
+.checks li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--pop);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23ff4f1a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.visual{background:var(--paper-2);border-radius:28px;padding:clamp(22px,4vw,44px);display:grid;place-items:center;min-height:340px;min-width:0}
+.mock{background:var(--paper);border-radius:18px;padding:22px;width:100%;max-width:360px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+.mock .bar{height:3px;border-radius:2px;background:var(--line);margin:10px 0 18px;overflow:hidden}
+.mock .bar i{display:block;height:100%;width:33%;background:var(--pop)}
+.mock h4{font-size:15px;font-weight:700}
+.mock small{font-size:12px;color:var(--ink-3)}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.opt:last-of-type{border-bottom:0}
+.opt i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-3)}
+.opt.on i{border:5px solid var(--pop)}
+.mock .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.mock .foot span{font-size:12px;padding:6px 12px;border-radius:8px}
+.mock .foot .n{background:var(--pop);color:#fff}
+.moment-card{text-align:left}
+.mc-time{font-family:var(--f-head);font-weight:800;font-size:54px;letter-spacing:-.04em;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+.mc-tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px}
+.mc-tags span{background:var(--paper-2);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink-2)}
+.mc-pick{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding-top:14px;border-top:1px solid var(--line)}
+.mc-pick .mini{width:44px;aspect-ratio:2/3;border-radius:6px;background:var(--g)}
+.mc-pick b{display:block;font-size:14px}
+.mc-pick span{font-size:12px;color:var(--ink-3);line-height:1.35;display:block}
+
+/* my list */
+.list{background:var(--paper-2);color:var(--ink);padding-block:88px}
+.list h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+.l-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:4px;background:var(--line);border-radius:11px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--ink-2);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.tabs .n{opacity:.55;margin-left:4px;font-variant-numeric:tabular-nums}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:20px;padding:64px 20px;text-align:center;display:grid;gap:18px;justify-items:center;color:var(--ink-2)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}
+.faq h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+.faq .lead{color:var(--ink-2);margin:10px 0 20px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ink-3);font-weight:400;font-size:20px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-2);margin-top:10px;font-size:15px}
+.still{background:var(--paper-2);border-radius:24px;padding:32px;text-align:center;display:grid;gap:10px;justify-items:center;position:sticky;top:84px}
+.still img{width:120px}
+.still h3{font-size:22px;font-weight:800}
+.still p{color:var(--ink-2);margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;padding-block:24px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* dialogs */
+dialog{border:0;padding:0;border-radius:22px;background:var(--paper);color:var(--ink);width:min(480px,calc(100vw - 32px));box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,10,12,.5);backdrop-filter:blur(4px)}
+.q{padding:26px}
+.q-top{display:flex;justify-content:space-between;align-items:center}
+.q-top small{font-size:12px;font-weight:600;color:var(--pop)}
+.x{border:0;background:var(--paper-2);width:30px;height:30px;border-radius:50%;font-size:16px;line-height:1;color:var(--ink-2)}
+.q .bar{height:3px;border-radius:2px;background:var(--line);margin:14px 0 20px;overflow:hidden}
+.q .bar i{display:block;height:100%;background:var(--pop);transition:width .3s}
+.q h3{font-size:22px;font-weight:800;margin-bottom:12px}
+.q label{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;font-size:15px}
+.q label:hover{background:var(--paper-2)}
+.q input{accent-color:var(--pop);width:18px;height:18px;margin:0}
+.q-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.detail{display:grid;grid-template-columns:160px 1fr;gap:22px;padding:24px;width:auto}
+dialog.dd{width:min(620px,calc(100vw - 32px))}
+.detail .poster{aspect-ratio:2/3}
+.detail h3{font-size:26px;font-weight:800;line-height:1.1}
+.detail .meta{color:var(--ink-3);font-size:13px;margin-top:6px}
+.detail .why{color:var(--ink-2);margin-top:14px;font-size:15px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.act{border:0;background:var(--paper-2);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.act svg{width:14px;height:14px}
+.act[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;z-index:20}
+
+@media (max-width:900px){
+  .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row .cell.f{grid-column:1/-1}
+  .row .feat{aspect-ratio:16/10}
+  .block,.faq{grid-template-columns:1fr;gap:36px}
+  .block.rev .txt{order:0}
+  .still{position:static}
+}
+@media (max-width:600px){
+  nav.main{display:none}
+  .hero{padding-block:24px 48px}
+  .ask{flex-direction:column;padding:8px}
+  .ask label{padding:4px 8px}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row .cell:last-child{display:none}
+  .row .feat{aspect-ratio:4/5}
+  section.band{padding-block:72px}
+  .block+.block{margin-top:72px}
+  .visual{min-height:0}
+  .detail{grid-template-columns:1fr;padding:20px}
+  .detail .poster{width:120px}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Popcorn home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="currentColor"/><path d="M8 11h10l-1.4 9H9.4z" fill="var(--paper)"/><path d="M10.2 11l.6 9M13 11v9M15.8 11l-.6 9" stroke="#e2313b" stroke-width="1.2"/><circle cx="10" cy="9.4" r="2" fill="var(--paper)"/><circle cx="13" cy="8.2" r="2.3" fill="var(--paper)"/><circle cx="16" cy="9.4" r="2" fill="var(--paper)"/></svg>
+      POPCORN
+    </a>
+    <nav class="main">
+      <a href="#top" class="on" data-t="navHome">Home</a>
+      <a href="#how" data-t="navHow">How it works</a>
+      <a href="#mylist" data-t="navList">My List</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button id="lang-en" aria-pressed="true">EN</button><button id="lang-ru" aria-pressed="false">RU</button></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <img class="mascot" src="popcorn.png" alt="AI PopCorn, a cheerful popcorn bucket waving hello" width="420" height="469">
+      <h1 data-t="heroTitle">Hi, I'm AI PopCorn</h1>
+      <p class="sub" data-t="heroSub">Tell me something you want to watch and I'll guide you.</p>
+      <form class="ask" id="askForm">
+        <label for="askInput">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="askInput" autocomplete="off" data-tp="askPh" placeholder="A cozy movie for a rainy evening">
+        </label>
+        <button class="btn" type="submit" data-t="askBtn">Ask Me Anything</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="moment" id="moment"></div>
+
+      <div class="tonight" id="pick">
+        <div class="t-head"><h2 id="rowTitle"></h2><span id="rowNote"></span></div>
+        <div class="row" id="row"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="block">
+        <div class="txt">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h2 data-t="b1t">Three questions instead of a wall of filters</h2>
+          <p data-t="b1p">No genres, years or ratings to set up. Popcorn asks what a friend would ask.</p>
+          <ul class="checks" id="b1list"></ul>
+        </div>
+        <div class="visual">
+          <div class="mock" aria-hidden="true">
+            <small data-t="qKicker">Let's choose a movie together</small>
+            <div class="bar"><i></i></div>
+            <h4 data-t="qWho">Who are you watching with?</h4>
+            <div style="margin-top:8px" id="mockOpts"></div>
+            <div class="foot"><span data-t="skip">Skip</span><span class="n" data-t="next">Next</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="block rev">
+        <div class="txt">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h2 data-t="b2t">It knows what kind of evening it is</h2>
+          <p data-t="b2p">Every pick comes with a short reason, written for today.</p>
+          <ul class="checks" id="b2list"></ul>
+        </div>
+        <div class="visual">
+          <div class="mock moment-card" aria-hidden="true">
+            <small id="mcDay"></small>
+            <div class="mc-time" id="mcTime"></div>
+            <div class="mc-tags" id="mcTags"></div>
+            <div class="mc-pick" id="mcPick"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="list" id="mylist">
+    <div class="wrap">
+      <div class="l-top"><h2 data-t="listTitle">My List</h2><div class="tabs" role="tablist" id="tabs"></div></div>
+      <div id="listBody"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap faq">
+      <div>
+        <h2 data-t="faqTitle">Frequently asked questions</h2>
+        <p class="lead" data-t="faqLead">How the picks work and what Popcorn remembers.</p>
+        <div id="faqList"></div>
+      </div>
+      <div class="still">
+        <img src="popcorn.png" alt="" width="420" height="469">
+        <h3 data-t="stillT">Still not sure what to watch?</h3>
+        <p data-t="stillP">Three questions, ten seconds.</p>
+        <button class="btn" type="button" data-open-quiz data-t="stillBtn">Choose with me</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-t="foot1">Popcorn. Design preview for Elli.</span><span data-t="foot2">Your list stays in this browser.</span></div></footer>
+<dialog id="quiz"><div class="q" id="q"></div></dialog>
+<dialog id="dd" class="dd"><div class="detail" id="ddBody"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+"use strict";
+const T = {
+ en:{navHome:"Home",navHow:"How it works",navList:"My List",heroTitle:"Hi, I'm AI PopCorn",heroSub:"Tell me something you want to watch and I'll guide you.",
+  askPh:"A cozy movie for a rainy evening",askBtn:"Ask Me Anything",together:"Choose together",
+  chips:["Movies for a lonely night","Movies about agents","Laughs with friends","Date night"],
+  now:"Now",wx:{sun:"Sunny",cloud:"Cloudy",rain:"Rain",snow:"Cold"},
+  days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  parts:{morning:"morning",afternoon:"afternoon",evening:"evening",night:"late night"},
+  rowTonight:"Tonight's picks",rowFor:"Picked for you",rowNote:"Tap a film to save it",featBadge:"I picked a movie for you",min:"min",rewatch:"Rewatch",
+  mk:{saved:"Save",seen:"Seen",liked:"Like"},
+  b1t:"Three questions instead of a wall of filters",b1p:"No genres, years or ratings to set up. Popcorn asks what a friend would ask.",
+  b1l:["Who you are watching with","What mood you are in","How much time you have"],
+  qKicker:"Let's choose a movie together",qWho:"Who are you watching with?",qMood:"What's the mood?",qTime:"How much time do you have?",
+  skip:"Skip",next:"Next",show:"Show movies",back:"Back",
+  o1:{couple:"With girlfriend or boyfriend",friends:"With friends",family:"With family",alone:"Alone"},
+  o2:{cozy:"Cozy",laugh:"Funny",thrill:"Thrilling",cry:"Moving",think:"Thoughtful",romance:"Romantic"},
+  o3:{short:"Under 1.5 hours",mid:"About 2 hours",long:"The whole evening"},
+  b2t:"It knows what kind of evening it is",b2p:"Every pick comes with a short reason, written for today.",
+  b2l:["Day of the week and time of day","Weather outside","What you have already seen and liked"],
+  listTitle:"My List",tabs:{saved:"Saved",seen:"Seen",liked:"Liked"},
+  emptyP:"Your list is empty for now.",emptyBtn:"Let's create your list",
+  faqTitle:"Frequently asked questions",faqLead:"How the picks work and what Popcorn remembers.",
+  faq:[["How does Popcorn choose a movie?","It reads your request or three quick answers together with the day, the hour and the weather, then shows four films with a short reason for each."],
+   ["Does it learn my taste?","From your list. Seen films are skipped, liked ones shape the next picks."],
+   ["Can I pick by mood?","Yes. Type it in your own words, tap a suggestion or choose a mood in the three questions."],
+   ["Will it show movies I've already watched?","Only when a rewatch fits the evening, and then it says so."],
+   ["Does it work on my phone?","Yes, the site works the same on a phone and a computer."]],
+  stillT:"Still not sure what to watch?",stillP:"Three questions, ten seconds.",stillBtn:"Choose with me",
+  foot1:"Popcorn. Design preview for Elli.",foot2:"Your list stays in this browser.",
+  toast:{saved:"Saved to My List",seen:"Marked as seen",liked:"Added to Liked"}},
+ ru:{navHome:"Главная",navHow:"Как это работает",navList:"Мой список",heroTitle:"Привет, я AI PopCorn",heroSub:"Расскажи, что хочешь посмотреть, и я помогу выбрать.",
+  askPh:"Уютный фильм на дождливый вечер",askBtn:"Спроси меня",together:"Выбрать вместе",
+  chips:["Фильмы на одинокий вечер","Фильмы про агентов","Посмеяться с друзьями","Для свидания"],
+  now:"Сейчас",wx:{sun:"Солнце",cloud:"Облачно",rain:"Дождь",snow:"Холодно"},
+  days:["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],
+  parts:{morning:"утро",afternoon:"день",evening:"вечер",night:"поздний вечер"},
+  rowTonight:"Подборка на вечер",rowFor:"Подобрано для тебя",rowNote:"Нажми на фильм, чтобы сохранить",featBadge:"Я подобрал тебе фильм",min:"мин",rewatch:"Пересмотреть",
+  mk:{saved:"Сохранить",seen:"Смотрел",liked:"Нравится"},
+  b1t:"Три вопроса вместо стены фильтров",b1p:"Не нужно выставлять жанры, годы и рейтинги. Popcorn спрашивает то, что спросил бы друг.",
+  b1l:["С кем ты смотришь","Какое настроение","Сколько есть времени"],
+  qKicker:"Давай выберем фильм вместе",qWho:"С кем будешь смотреть?",qMood:"Какое настроение?",qTime:"Сколько есть времени?",
+  skip:"Пропустить",next:"Дальше",show:"Показать фильмы",back:"Назад",
+  o1:{couple:"С девушкой или парнем",friends:"С друзьями",family:"С семьёй",alone:"Один"},
+  o2:{cozy:"Уютное",laugh:"Смешное",thrill:"Напряжённое",cry:"Трогательное",think:"Умное",romance:"Романтичное"},
+  o3:{short:"До 1,5 часа",mid:"Около 2 часов",long:"Весь вечер"},
+  b2t:"Он понимает, какой сегодня вечер",b2p:"К каждому фильму короткое объяснение, написанное под сегодня.",
+  b2l:["День недели и время суток","Погода за окном","Что ты уже смотрел и что понравилось"],
+  listTitle:"Мой список",tabs:{saved:"Сохранённые",seen:"Смотрел",liked:"Нравится"},
+  emptyP:"Пока список пуст.",emptyBtn:"Создать список",
+  faqTitle:"Частые вопросы",faqLead:"Как работает подбор и что Popcorn запоминает.",
+  faq:[["Как Popcorn выбирает фильм?","Он читает твой запрос или три коротких ответа вместе с днём, временем и погодой и показывает четыре фильма с коротким объяснением для каждого."],
+   ["Он узнаёт мой вкус?","По твоему списку. Просмотренное пропускает, понравившееся влияет на следующие подборки."],
+   ["Можно выбрать по настроению?","Да. Напиши своими словами, нажми подсказку или выбери настроение в трёх вопросах."],
+   ["Он покажет то, что я уже видел?","Только если пересмотр подходит к вечеру, и тогда он об этом скажет."],
+   ["Работает на телефоне?","Да, сайт одинаково работает на телефоне и компьютере."]],
+  stillT:"Всё ещё не знаешь, что посмотреть?",stillP:"Три вопроса, десять секунд.",stillBtn:"Выбрать вместе",
+  foot1:"Popcorn. Превью дизайна для Элли.",foot2:"Твой список хранится в этом браузере.",
+  toast:{saved:"Сохранено в Мой список",seen:"Отмечено как просмотренное",liked:"Добавлено в Нравится"}}
+};
+
+const MOVIES = [
+ ["Paddington 2",2017,104,"family couple alone","cozy laugh","rain snow","a polite bear, a stolen pop-up book and pure kindness","вежливый медведь, украденная книжка-раскладушка и чистая доброта"],
+ ["The Grand Budapest Hotel",2014,99,"couple friends alone","laugh cozy","cloud","a hotel concierge, a priceless painting and a chase across a candy-colored Europe","консьерж, бесценная картина и погоня по конфетной Европе"],
+ ["Inside Out 2",2024,96,"family couple","cozy cry laugh","rain","Riley turns thirteen and Anxiety moves into her head","Райли тринадцать, и в голове поселилась Тревожность"],
+ ["The Wild Robot",2024,102,"family alone","cry cozy","snow","a robot stranded on an island raises an orphaned gosling","робот на диком острове растит осиротевшего гусёнка"],
+ ["Before Sunrise",1995,101,"couple alone","romance think","sun","two strangers, one night of walking and talking in Vienna","двое незнакомцев и одна ночь разговоров в Вене"],
+ ["La La Land",2016,128,"couple","romance cry","cloud","a jazz pianist and an actress chase their dreams in Los Angeles","джазовый пианист и актриса гонятся за мечтой в Лос-Анджелесе"],
+ ["About Time",2013,123,"couple alone","romance cry cozy","rain","a young man can travel back in his own life and learns what matters","парень умеет возвращаться в прошлое и понимает, что важно"],
+ ["Knives Out",2019,130,"friends family couple","thrill laugh","rain snow","a famous detective, a dead novelist and a family full of suspects","знаменитый детектив, погибший писатель и семья, где подозреваются все"],
+ ["Mad Max: Fury Road",2015,120,"friends","thrill","sun","two hours of a desert chase that barely stops for breath","два часа погони по пустыне почти без передышки"],
+ ["Arrival",2016,116,"alone couple","think cry","cloud","a linguist learns to talk to visitors from another world","лингвист учится говорить с пришельцами"],
+ ["Interstellar",2014,169,"alone friends","think cry","snow","a father leaves Earth to find humanity a new home","отец улетает с Земли искать людям новый дом"],
+ ["Spirited Away",2001,125,"family alone","cozy think","rain","a girl gets trapped in a bathhouse for spirits","девочка попадает в купальни для духов"],
+ ["My Neighbor Totoro",1988,86,"family alone","cozy","rain","two sisters meet a giant fluffy forest spirit","две сестры встречают огромного пушистого лесного духа"],
+ ["The Intouchables",2011,112,"friends family","laugh cry","cloud","a rich man and his unlikely caregiver become real friends","богач и его неожиданная сиделка становятся настоящими друзьями"],
+ ["Superbad",2007,113,"friends","laugh","sun","two best friends, one party and everything going wrong","два лучших друга, одна вечеринка, и всё идёт не так"],
+ ["Parasite",2019,132,"friends couple alone","thrill think","rain","a poor family slips into a rich family's house, one job at a time","бедная семья по одному проникает в дом богачей"],
+ ["Prisoners",2013,153,"alone","thrill","rain snow","a father goes too far to find his missing daughter","отец заходит слишком далеко, чтобы найти пропавшую дочь"],
+ ["Gone Girl",2014,149,"couple","thrill","cloud","a wife disappears and the husband looks more guilty every day","жена пропадает, а муж с каждым днём выглядит всё виновнее"],
+ ["Eternal Sunshine of the Spotless Mind",2004,108,"alone couple","romance think cry","snow","a couple erases each other from memory, then regrets it","пара стирает друг друга из памяти и жалеет об этом"],
+ ["Amélie",2001,122,"couple alone","romance cozy","cloud","a shy Parisian quietly fixes other people's lives","застенчивая парижанка тайком чинит чужие жизни"],
+ ["The Holiday",2006,136,"couple alone","romance cozy","snow","two women swap houses for Christmas and find love","две женщины меняются домами на Рождество и находят любовь"],
+ ["Home Alone",1990,103,"family","laugh cozy","snow","an eight-year-old defends the house from two burglars","восьмилетний мальчик защищает дом от двух грабителей"],
+ ["Klaus",2019,96,"family alone","cozy cry","snow","a lazy postman and a lonely toymaker invent Christmas","ленивый почтальон и одинокий мастер игрушек придумывают Рождество"],
+ ["Coco",2017,105,"family","cry cozy","sun","a boy who loves music ends up in the Land of the Dead","мальчик, влюблённый в музыку, попадает в Страну мёртвых"],
+ ["Little Women",2019,135,"alone family","cozy cry","snow","four sisters growing up, told with warmth and wit","взросление четырёх сестёр, тепло и с юмором"],
+ ["Top Gun: Maverick",2022,131,"friends family","thrill","sun","Maverick trains young pilots for an impossible mission","Мэверик готовит молодых пилотов к невозможной миссии"],
+ ["Mamma Mia!",2008,108,"friends family","laugh romance","sun","a bride invites three possible fathers to a Greek island","невеста зовёт на греческий остров трёх возможных отцов"],
+ ["The Martian",2015,144,"alone friends","think laugh","sun","an astronaut stranded on Mars solves one problem at a time","астронавт застрял на Марсе и решает задачи одну за другой"],
+ ["Get Out",2017,104,"friends","thrill","cloud","meeting the girlfriend's parents goes very, very wrong","знакомство с родителями девушки идёт очень не так"],
+ ["A Quiet Place",2018,90,"friends couple","thrill","cloud","a family survives in total silence","семья выживает в полной тишине"],
+ ["Her",2013,126,"alone","romance think","rain","a lonely writer falls for his computer's voice","одинокий писатель влюбляется в голос операционной системы"],
+ ["Lost in Translation",2003,102,"alone","think romance","rain","two sleepless Americans find each other in Tokyo","два неспящих американца находят друг друга в Токио"],
+ ["Whiplash",2014,107,"alone","thrill think","cloud","a young drummer and a teacher who pushes too hard","юный барабанщик и учитель, который давит слишком сильно"],
+ ["The Shawshank Redemption",1994,142,"alone friends","cry think","rain","hope and friendship behind prison walls","надежда и дружба за тюремными стенами"],
+ ["Ratatouille",2007,111,"family couple","cozy laugh","rain","a rat who dreams of cooking in Paris","крыса, которая мечтает готовить в Париже"],
+ ["Crazy, Stupid, Love",2011,118,"couple friends","romance laugh","sun","a newly single dad gets dating lessons from a smooth stranger","свежеразведённый папа берёт уроки флирта у ловеласа"],
+ ["Palm Springs",2020,90,"couple","laugh romance","sun","two wedding guests stuck living the same day","двое гостей свадьбы застряли в одном и том же дне"],
+ ["Hot Fuzz",2007,121,"friends","laugh thrill","cloud","a top London cop is sent to a suspiciously perfect village","лучшего лондонского копа ссылают в подозрительно идеальную деревню"],
+ ["Dune: Part Two",2024,166,"friends alone","thrill think","sun","Paul joins the Fremen and the desert war begins","Пол присоединяется к фрименам, и начинается война в пустыне"],
+ ["Past Lives",2023,106,"alone couple","romance cry think","cloud","childhood friends meet again twenty years later","друзья детства встречаются через двадцать лет"],
+ ["The Devil Wears Prada",2006,109,"friends alone","laugh","sun","a new assistant survives a legendary fashion boss","новая ассистентка выживает рядом с легендарной начальницей"],
+ ["Edge of Tomorrow",2014,113,"friends","thrill laugh","cloud","a soldier relives the same battle until he gets it right","солдат проживает одну и ту же битву, пока не победит"],
+ ["Good Will Hunting",1997,126,"alone","think cry","snow","a janitor with a genius mind and the therapist who reaches him","уборщик-гений и психотерапевт, который до него достучался"],
+ ["Bad Boys: Ride or Die",2024,115,"friends","thrill laugh","sun","Mike and Marcus are on the run to clear their captain's name","Майк и Маркус в бегах, чтобы обелить имя капитана"],
+ ["The Idea of You",2024,115,"couple alone","romance","sun","a 40-year-old mom and a 24-year-old pop star","мама сорока лет и поп-звезда двадцати четырёх"]
+].map(([title,year,min,who,mood,wx,hookEn,hookRu]) => ({title,year,min,who:who.split(" "),mood:mood.split(" "),wx:wx.split(" "),hook:{en:hookEn,ru:hookRu}}));
+
+const store={get(k,d){try{const v=localStorage.getItem("popcorn3:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("popcorn3:"+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("lang","en");
+let lists=store.get("lists",{saved:[],seen:[],liked:[]});
+let tab="saved";
+const now=new Date(), hour=now.getHours();
+const part=hour<12?"morning":hour<17?"afternoon":hour<22?"evening":"night";
+const month=now.getMonth();
+let weather=store.get("wx",(month<=1||month>=10)?"snow":(month>=5&&month<=7)?"sun":"cloud");
+let answers={who:null,mood:part==="night"?["cozy"]:[],time:null}, personal=false, picks=[];
+const t=k=>T[lang][k];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=m=>(m.title+"|"+m.year).toLowerCase();
+const has=(l,m)=>lists[l].some(x=>key(x)===key(m));
+const capital=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const loc=()=>lang==="ru"?"ru-RU":"en-US";
+const clock=()=>new Date().toLocaleTimeString(loc(),{hour:"numeric",minute:"2-digit",hour12:false});
+
+const TONES=[["#2b3a67","#0e1326"],["#5b2333","#1a0a10"],["#1f4e4a","#081816"],["#4a3b2a","#15100a"],["#3d2c5c","#110b1c"],["#24465f","#0a141c"],["#5a3a1f","#1a0f06"],["#2f3d2a","#0d120b"]];
+function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+const grad=m=>{const [a,b]=TONES[hue(m.title)%TONES.length];return `linear-gradient(165deg,${a},${b})`};
+const find=title=>MOVIES.find(x=>x.title===title);
+const POSTERS={"Paddington 2": "paddington-2.jpg", "The Grand Budapest Hotel": "the-grand-budapest-hotel.jpg", "Inside Out 2": "inside-out-2.jpg", "The Wild Robot": "the-wild-robot.jpg", "Before Sunrise": "before-sunrise.jpg", "La La Land": "la-la-land.jpg", "About Time": "about-time.jpg", "Knives Out": "knives-out.jpg", "Mad Max: Fury Road": "mad-max-fury-road.jpg", "Arrival": "arrival.jpg", "Interstellar": "interstellar.jpg", "Spirited Away": "spirited-away.jpg", "My Neighbor Totoro": "my-neighbor-totoro.jpg", "The Intouchables": "the-intouchables.jpg", "Superbad": "superbad.jpg", "Parasite": "parasite.jpg", "Prisoners": "prisoners.jpg", "Gone Girl": "gone-girl.jpg", "Eternal Sunshine of the Spotless Mind": "eternal-sunshine-of-the-spotless-mind.jpg", "Amélie": "am-lie.jpg", "The Holiday": "the-holiday.jpg", "Home Alone": "home-alone.jpg", "Klaus": "klaus.jpg", "Coco": "coco.jpg", "Little Women": "little-women.jpg", "Top Gun: Maverick": "top-gun-maverick.jpg", "Mamma Mia!": "mamma-mia.jpg", "The Martian": "the-martian.jpg", "Get Out": "get-out.jpg", "A Quiet Place": "a-quiet-place.jpg", "Her": "her.jpg", "Lost in Translation": "lost-in-translation.jpg", "Whiplash": "whiplash.jpg", "The Shawshank Redemption": "the-shawshank-redemption.jpg", "Ratatouille": "ratatouille.jpg", "Crazy, Stupid, Love": "crazy-stupid-love.jpg", "Palm Springs": "palm-springs.jpg", "Hot Fuzz": "hot-fuzz.jpg", "Dune: Part Two": "dune-part-two.jpg", "Past Lives": "past-lives.jpg", "The Devil Wears Prada": "the-devil-wears-prada.jpg", "Edge of Tomorrow": "edge-of-tomorrow.jpg", "Good Will Hunting": "good-will-hunting.jpg", "Bad Boys: Ride or Die": "bad-boys-ride-or-die.jpg", "The Idea of You": "the-idea-of-you.jpg"};
+const cover=m=>POSTERS[m.title]?`posters/${POSTERS[m.title]}`:null;
+const bg=m=>cover(m)?`--g:url(${cover(m)}) center/cover`:`--g:${grad(m)}`;
+const imgAttr=m=>cover(m)?" data-img":"";
+
+/* picks */
+function endTime(min){return new Date(Date.now()+min*60000).toLocaleTimeString(loc(),{hour:"numeric",minute:"2-digit"})}
+function score(m,a){
+  let s=0;
+  if(a.who&&m.who.includes(a.who))s+=3;
+  for(const md of a.mood)if(m.mood.includes(md))s+=3;
+  if(m.wx.includes(weather))s+=1.5;
+  const d=now.getDay(), weekend=d===5||d===6;
+  if(a.time==="short")s+=m.min<=105?2:m.min>125?-5:-1;
+  else if(a.time==="mid")s+=m.min<=135?1:-2;
+  else if(a.time==="long")s+=m.min>=125?1.5:0;
+  else if(part==="night"&&!weekend)s+=m.min<=110?1.5:-1.5;
+  if(has("seen",m))s-=4;
+  if(has("liked",m))s+=.5;
+  return s+((hue(m.title+now.toDateString())%100)/400);
+}
+const WHY={
+ en:{who:{couple:"works for two",friends:"plays well with a group",family:"right for the whole family",alone:"best on your own"},
+     mood:{cozy:"warm and easy",laugh:"properly funny",thrill:"keeps you on the edge of the couch",cry:"quietly moving",think:"stays with you afterwards",romance:"a love story without the cheese"},
+     wx:{rain:"rainy",snow:"cold",sun:"sunny",cloud:"grey"},moment:(d,p,w)=>`Right for a ${w} ${d} ${p}.`,end:(n,e)=>`${n} min, done by ${e}.`},
+ ru:{who:{couple:"хорошо вдвоём",friends:"отлично компанией",family:"для всей семьи",alone:"лучше одному"},
+     mood:{cozy:"тёплый и лёгкий",laugh:"по-настоящему смешной",thrill:"держит до конца",cry:"тихо трогает",think:"остаётся в голове",romance:"история любви без приторности"},
+     wx:{rain:"дождь",snow:"холодно",sun:"солнце",cloud:"пасмурно"},moment:(d,p,w)=>`${capital(d)}, ${p}, ${w}: самое то.`,end:(n,e)=>`${n} мин, закончится к ${e}.`}
+};
+function why(m,a){
+  const w=WHY[lang], md=m.mood.find(x=>a.mood.includes(x))||m.mood[0];
+  const vibe=[w.mood[md]]; if(a.who&&m.who.includes(a.who))vibe.push(w.who[a.who]);
+  return `${capital(m.hook[lang])}. ${capital(vibe.join(", "))}. ${w.moment(t("days")[now.getDay()],t("parts")[part],w.wx[weather])} ${w.end(m.min,endTime(m.min))}`;
+}
+const pickTitles=a=>MOVIES.map(m=>({m,s:score(m,a)})).sort((x,y)=>y.s-x.s).slice(0,4).map(({m})=>m.title);
+function textToAnswers(q){
+  const s=q.toLowerCase(), a={who:null,mood:[],time:null}, test=re=>re.test(s);
+  if(test(/date|girlfriend|boyfriend|couple|two of us|свидан|девушк|парн|вдво/))a.who="couple";
+  else if(test(/friend|друз|компан/))a.who="friends";
+  else if(test(/famil|kids|семь|дет/))a.who="family";
+  else if(test(/alone|lonely|myself|один|одна|одинок/))a.who="alone";
+  if(test(/cozy|warm|уют|тёпл|тепл|light|лёгк|легк/))a.mood.push("cozy");
+  if(test(/laugh|funny|comedy|смеш|посме|комед/))a.mood.push("laugh");
+  if(test(/thrill|scary|tense|agent|spy|action|напряж|страш|триллер|агент|боевик/))a.mood.push("thrill");
+  if(test(/cry|sad|tear|moving|плак|грус|слёз|слез|трога/)&&!test(/not too sad|nothing sad|без слёз|без слез|не грус/))a.mood.push("cry");
+  if(test(/think|smart|deep|подума|умн|глубок/))a.mood.push("think");
+  if(test(/romance|love|роман|любов/))a.mood.push("romance");
+  if(test(/short|quick|under 100|корот|до 100/))a.time="short";
+  if(test(/rain|дожд/)){weather="rain";store.set("wx",weather)}
+  return a;
+}
+function run(a){
+  answers=a; personal=true; picks=pickTitles(a);
+  renderRow(); renderMoment();
+  $("#pick").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+}
+
+/* render */
+function renderRow(){
+  $("#rowTitle").textContent=personal?t("rowFor"):t("rowTonight");
+  $("#rowNote").textContent=t("rowNote");
+  $("#row").innerHTML=picks.map((title,i)=>{
+    const m=find(title); if(!m)return "";
+    if(i===0)return `<div class="cell f"><button class="poster feat" type="button" data-open="${esc(m.title)}" style="--g:${grad(m)}"><span class="badge"><img src="popcorn.png" alt="">${esc(t("featBadge"))}</span>${cover(m)?`<span class="fimg" style="background-image:url(${cover(m)})"></span>`:""}<span class="ftxt"><span class="pt">${esc(m.title)}</span><span class="why">${esc(why(m,answers))}</span><span class="pm">${m.year} · ${m.min} ${esc(t("min"))}</span></span></button></div>`;
+    return `<div class="cell"><button class="poster" type="button" data-open="${esc(m.title)}" style="${bg(m)}"${imgAttr(m)}><span class="pt">${esc(m.title)}</span><span class="pm">${m.year}</span></button><div class="cap">${esc(m.title)}<span>${m.year} · ${m.min} ${esc(t("min"))}</span></div></div>`;
+  }).join("");
+}
+function renderChips(){$("#chips").innerHTML=`<button class="chip together" type="button" data-open-quiz>${esc(t("together"))}</button>`+t("chips").map((s,i)=>`<button class="chip" type="button" data-chip="${i}">${esc(s)}</button>`).join("")}
+function renderMoment(){
+  const wx=t("wx");
+  $("#moment").innerHTML=`<span>${esc(t("now"))}: <b>${esc(capital(t("days")[now.getDay()]))}, ${esc(t("parts")[part])}</b></span><span class="seg" role="group" aria-label="Weather">${Object.keys(wx).map(k=>`<button type="button" data-wx="${k}" aria-pressed="${k===weather}">${esc(wx[k])}</button>`).join("")}</span>`;
+}
+function renderBlocks(){
+  $("#b1list").innerHTML=t("b1l").map(s=>`<li>${esc(s)}</li>`).join("");
+  $("#b2list").innerHTML=t("b2l").map(s=>`<li>${esc(s)}</li>`).join("");
+  $("#mockOpts").innerHTML=Object.values(t("o1")).map((v,i)=>`<div class="opt${i===0?" on":""}"><i></i>${esc(v)}</div>`).join("");
+  $("#mcDay").textContent=`${capital(t("days")[now.getDay()])}, ${t("parts")[part]}`;
+  $("#mcTime").textContent=clock();
+  $("#mcTags").innerHTML=[t("wx")[weather],t("o1").couple,t("o2").cozy].map(s=>`<span>${esc(s)}</span>`).join("");
+  const m=find(pickTitles({who:"couple",mood:["cozy"],time:null})[0]);
+  $("#mcPick").innerHTML=`<div class="mini" style="${bg(m)}"></div><div><b>${esc(m.title)}</b><span>${esc(capital(m.hook[lang]))}.</span></div>`;
+}
+const ICON={saved:'<path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',seen:'<path d="M20 6 9 17l-5-5"/>',liked:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>'};
+const actsHTML=m=>`<div class="acts">${["saved","seen","liked"].map(l=>`<button class="act" type="button" data-mark="${l}" data-title="${esc(m.title)}" aria-pressed="${has(l,m)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[l]}</svg>${esc(t("mk")[l])}</button>`).join("")}</div>`;
+function openDetail(title){
+  const m=find(title); if(!m)return;
+  const meta=`${m.year} · ${m.min} ${t("min")}`+(has("seen",m)?` · ${t("rewatch")}`:"");
+  $("#ddBody").innerHTML=`<div class="poster" style="${bg(m)}"${imgAttr(m)} aria-hidden="true"><span class="pt">${esc(m.title)}</span><span class="pm">${m.year}</span></div><div><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><h3>${esc(m.title)}</h3><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="meta">${esc(meta)}</div><p class="why">${esc(why(m,answers))}</p>${actsHTML(m)}</div>`;
+  $("#dd").showModal();
+}
+function renderList(){
+  $("#tabs").innerHTML=Object.entries(t("tabs")).map(([k,v])=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${k===tab}">${esc(v)}<span class="n">${lists[k].length}</span></button>`).join("");
+  const items=lists[tab];
+  $("#listBody").innerHTML=items.length?`<div class="lgrid">${items.map(x=>{const m=find(x.title)||x;return `<div class="cell"><button class="poster" type="button" data-open="${esc(m.title)}" style="${bg(m)}"${imgAttr(m)}><span class="pt">${esc(m.title)}</span><span class="pm">${m.year}</span></button></div>`}).join("")}</div>`:`<div class="empty"><p>${esc(t("emptyP"))}</p><a class="btn" href="#top">${esc(t("emptyBtn"))}</a></div>`;
+}
+function toggle(l,title){
+  const m=find(title); if(!m)return;
+  const on=has(l,m);
+  lists[l]=on?lists[l].filter(x=>key(x)!==key(m)):[{title:m.title,year:m.year,min:m.min},...lists[l]];
+  store.set("lists",lists);
+  if(!on)toast(t("toast")[l]);
+  document.querySelectorAll(`[data-mark="${l}"]`).forEach(b=>{if(b.dataset.title===m.title)b.setAttribute("aria-pressed",String(!on))});
+  renderList();
+}
+let toastTimer;
+function toast(s){const el=$("#toast");el.textContent=s;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,1800)}
+
+/* quiz */
+let qStep=0, qAns={who:null,mood:[],time:null};
+const STEPS=[["who","qWho","o1",false],["mood","qMood","o2",true],["time","qTime","o3",false]];
+function openQuiz(){qStep=0;qAns={who:null,mood:[],time:null};renderQuiz();$("#quiz").showModal()}
+function renderQuiz(){
+  const [field,qk,ok,multi]=STEPS[qStep], last=qStep===STEPS.length-1;
+  $("#q").innerHTML=`<div class="q-top"><small>${esc(t("qKicker"))}</small><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="bar"><i style="width:${(qStep+1)/STEPS.length*100}%"></i></div><h3>${esc(t(qk))}</h3>${Object.entries(t(ok)).map(([k,v])=>{const on=multi?qAns.mood.includes(k):qAns[field]===k;return `<label><input type="${multi?"checkbox":"radio"}" name="q-${field}" value="${k}" data-qf="${field}" ${on?"checked":""}>${esc(v)}</label>`}).join("")}<div class="q-foot">${qStep?`<button class="btn quiet" type="button" data-qback>${esc(t("back"))}</button>`:""}<button class="btn line" type="button" data-qnext>${esc(t("skip"))}</button><button class="btn" type="button" data-qnext>${esc(last?t("show"):t("next"))}</button></div>`;
+}
+function quizNext(){if(qStep<STEPS.length-1){qStep++;renderQuiz();return}$("#quiz").close();run({...qAns,mood:[...qAns.mood]})}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t);if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
+  $("#lang-en").setAttribute("aria-pressed",String(lang==="en"));$("#lang-ru").setAttribute("aria-pressed",String(lang==="ru"));
+  $("#faqList").innerHTML=t("faq").map(([q,a],i)=>`<details${i===0?" open":""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  renderChips();renderMoment();renderRow();renderBlocks();renderList();
+  if($("#quiz").open)renderQuiz();
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a[data-open-quiz]");
+  if(!b){if(e.target.tagName==="DIALOG")e.target.close();return}
+  if(b.id==="lang-en"||b.id==="lang-ru"){lang=b.id.slice(5);store.set("lang",lang);applyLang();return}
+  if(b.hasAttribute("data-open-quiz")){openQuiz();return}
+  if(b.hasAttribute("data-close")){b.closest("dialog").close();return}
+  if(b.dataset.open){openDetail(b.dataset.open);return}
+  if(b.dataset.chip!==undefined){const q=t("chips")[+b.dataset.chip];$("#askInput").value=q;run(textToAnswers(q));return}
+  if(b.dataset.wx){weather=b.dataset.wx;store.set("wx",weather);picks=pickTitles(answers);renderMoment();renderRow();renderBlocks();return}
+  if(b.dataset.mark){toggle(b.dataset.mark,b.dataset.title);return}
+  if(b.dataset.tab){tab=b.dataset.tab;renderList();return}
+  if(b.hasAttribute("data-qback")){qStep--;renderQuiz();return}
+  if(b.hasAttribute("data-qnext")){quizNext();return}
+});
+document.addEventListener("change",e=>{
+  const f=e.target.dataset&&e.target.dataset.qf; if(!f)return;
+  if(f==="mood")qAns.mood=[...document.querySelectorAll('[data-qf="mood"]:checked')].map(x=>x.value);
+  else qAns[f]=e.target.value;
+});
+$("#askForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#askInput").value.trim();if(!q){openQuiz();return}run(textToAnswers(q))});
+
+picks=pickTitles(answers);
+applyLang();
+setInterval(()=>{$("#mcTime").textContent=clock()},30000);
+})();
+</script>
+
+</body>
+</html>
